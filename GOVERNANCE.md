@@ -1,6 +1,6 @@
 # Governance
 
-This document describes how the shared OpenProcedures core schemas and protocol change, and how country repositories stay compatible. It is a technical governance text.
+This document describes how OpenProcedures Core is maintained as a public open source project: roles, decision-making, review and merge rules, schema compatibility, releases, and versioning.
 
 ## Scope
 
@@ -11,16 +11,26 @@ This document describes how the shared OpenProcedures core schemas and protocol 
 - the local airlock, salted hashing, workspace isolation, and audit contract
 - the thin MCP server specification and discovery descriptor
 - the HTTP 422/402 interoperability client (x402/MPP) that never pays automatically
+- the collaboration, security, and CI rules for this repository
 
 Country repositories own jurisdiction procedures, identifier patterns, and verified normative metadata. The conformance suite and the global registry are separate repositories and are not governed as part of this core tree.
 
 ## Roles
 
-- **Core maintainers** review changes to schemas, protocol documents, and the Python implementation.
-- **Country maintainers** consume core schemas and report incompatibilities.
-- **Contributors** propose changes through pull requests that include tests.
+- **Maintainers** have write or admin access. They triage issues, review pull requests, cut releases, and enforce the Code of Conduct and security policy. The current maintainer and CODEOWNER is `@acrespillo`.
+- **Country maintainers** consume core schemas and report incompatibilities. They do not gain merge rights on core by maintaining a country repository.
+- **Contributors** propose changes through fork-based pull requests that include tests.
+- **Users** ask usage questions through the support channels in [SUPPORT.md](SUPPORT.md).
 
 No role in this repository is authorized to add filing-submission capability.
+
+## Decision-making
+
+1. Routine fixes and documentation clarifications are decided by maintainer review on the pull request.
+2. Schema, protocol, or safety-invariant changes are discussed on the pull request or a GitHub issue before merge. The discussion records the compatibility impact.
+3. Maintainers seek consensus. If consensus is not reached, `@acrespillo` makes the final decision and records the reason on the issue or pull request.
+4. A proposal that weakens draft-only execution, airlock requirements, salt handling, client isolation, audit requirements, or the ban on automatic payments is rejected.
+5. Conduct and security decisions follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Security reports stay private until a fix is available.
 
 ## Schema and protocol changes
 
@@ -53,18 +63,35 @@ The following invariants cannot be removed by an ordinary feature change:
 - client path isolation;
 - mandatory audit block;
 - HTTP 422 preflight before interoperability invoke;
-- no automatic payments.
+- no automatic payments;
+- no real client data in the public repository, issues, or pull requests.
 
-A proposal that weakens an invariant is rejected.
+## Review and merge rules
 
-## Review
+`main` is protected. Changes land through pull requests.
 
-Pull requests require maintainer review before merge. CI must be green. Reviewers check that tests were not weakened to obtain a pass, that documentation remains complete, and that no country legal verification was invented in core.
+- Pull requests require review before merge.
+- Review conversations must be resolved.
+- The required status check is named `test` and must pass.
+- Protection applies to administrators.
+- Force pushes and deletion of `main` are blocked.
+- CI must be green. Reviewers check that tests were not weakened to obtain a pass, that documentation remains complete, and that no country legal verification was invented in core.
+- CODEOWNERS assigns review of every path to `@acrespillo`.
 
-## Releases
+The repository settings that enforce these rules are documented in [docs/repository-security.md](docs/repository-security.md).
 
-Core versions follow semantic versioning of the protocol and schemas. A release notes file lists schema versions, protocol changes, and compatibility notes for country maintainers. Release notes stay technical.
+## Releases and versioning
+
+Core versions follow semantic versioning of the protocol and schemas:
+
+- **MAJOR** for breaking schema or protocol changes.
+- **MINOR** for additive, backward-compatible contract changes.
+- **PATCH** for fixes that do not change accepted documents.
+
+A release is a tagged commit on `main` after the required checks have passed. Release notes in `CHANGELOG.md` list schema versions, protocol changes, and compatibility notes for country maintainers. Release notes stay technical.
+
+Maintainers do not publish a release from an unreviewed branch.
 
 ## Security and conduct
 
-Security reports follow [SECURITY.md](SECURITY.md). Community participation follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Contribution mechanics are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Security reports follow [SECURITY.md](SECURITY.md). Community participation follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Contribution mechanics are in [CONTRIBUTING.md](CONTRIBUTING.md). Support channels are in [SUPPORT.md](SUPPORT.md).

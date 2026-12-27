@@ -82,3 +82,7 @@ Python logic in this repository is organized as classes with static functions. D
 ## 11. What this repository is not
 
 This core is not a country procedure catalog, not a conformance certification suite, and not a global registry. Do not add those systems here. Do not commit business-strategy documents, pricing schedules, or the architecture blueprint PDF.
+
+## 12. Public collaboration hygiene
+
+This is a public open source repository. Never place real client data, salts, vault files, or secrets in issues, pull requests, discussions, commits, fixtures, or CI logs. Use synthetic data only. Follow [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [GOVERNANCE.md](GOVERNANCE.md). Do not weaken the required `test` check.

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/openprocedures/core/security/advisories/new
+    about: Report vulnerabilities privately. Do not open a public issue and do not include real client data.
+  - name: Usage questions and support
+    url: https://github.com/openprocedures/core/discussions
+    about: Ask support questions in Discussions. Do not paste real client data.
+  - name: Code of Conduct
+    url: https://github.com/openprocedures/core/blob/main/CODE_OF_CONDUCT.md
+    about: Read the conduct rules and the private reporting path before filing a conduct concern.

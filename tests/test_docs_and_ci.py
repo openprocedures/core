@@ -14,6 +14,8 @@ def test_ci_checks_pass() -> None:
     assert CiChecks.check_schemas() == []
     assert CiChecks.check_mcp_tools() == []
     assert CiChecks.check_forbidden_artifacts() == []
+    assert CiChecks.check_collaboration_docs() == []
+    assert CiChecks.check_workflow_security() == []
 
 
 def test_agents_md_opens_with_draft_only() -> None:
@@ -27,3 +29,11 @@ def test_license_is_full_apache_2() -> None:
     assert "Apache License" in text
     assert "END OF TERMS AND CONDITIONS" in text
     assert len(text) > 8000
+
+
+def test_required_ci_check_runs_on_pull_requests_to_main() -> None:
+    text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "pull_request:" in text
+    assert "branches: [main]" in text
+    assert "name: test" in text
+    assert "pull_request_target" not in text

@@ -1,0 +1,46 @@
+name: Feature or protocol proposal
+description: Propose a change to the core protocol, schemas, or implementation.
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Core does not accept country legal rules, filing-submission capability, or automatic payments.
+        Do not include real client data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or hard to do with the current core?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the change and the compatibility impact for country repositories.
+    validations:
+      required: true
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: Compatibility
+      options:
+        - Patch
+        - Additive
+        - Breaking
+        - Unsure
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: This proposal does not add filing submission, signing, or automatic payments.
+          required: true
+        - label: This proposal contains no real client data.
+          required: true
+        - label: I read GOVERNANCE.md and CONTRIBUTING.md.
+          required: true

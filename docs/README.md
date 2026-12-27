@@ -29,5 +29,7 @@
 - [CONTRIBUTING.md](../CONTRIBUTING.md)
 - [SECURITY.md](../SECURITY.md)
 - [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md)
+- [SUPPORT.md](../SUPPORT.md)
+- [Repository security and branch protection](repository-security.md)
 - [CHANGELOG.md](../CHANGELOG.md)
 - [LICENSE](../LICENSE)

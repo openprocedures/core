@@ -36,7 +36,9 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement through a private GitHub advisory or by contacting the `openprocedures` organization maintainers privately. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement by contacting the maintainer `@acrespillo` privately through GitHub, or through a private GitHub security advisory when the report also involves a security issue. Do not include real client data in a conduct report. All complaints will be reviewed and investigated promptly and fairly.
+
+This Code of Conduct applies to public issues, pull requests, Discussions, and other community spaces of this open source project. Publishing real client data, salts, or another person's private information is unacceptable.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

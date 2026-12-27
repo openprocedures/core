@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -36,6 +37,18 @@ REQUIRED_NONEMPTY = [
     "docs/country-maintainers.md",
     "docs/schemas/business_context.md",
     "docs/schemas/audit.md",
+    "docs/repository-security.md",
+    "SUPPORT.md",
+    ".github/CODEOWNERS",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/dependabot.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
+    ".github/ISSUE_TEMPLATE/documentation.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/codeql.yml",
+    ".github/workflows/dependency-review.yml",
     "schemas/business_context.schema.json",
     "schemas/audit.schema.json",
     "schemas/input.schema.json",
@@ -61,6 +74,9 @@ FORBIDDEN_TOOL_NAMES = {
     "settle_payment",
 }
 
+USES_SHA_RE = re.compile(r"^\s*uses:\s+\S+@[0-9a-f]{40}\b")
+USES_LINE_RE = re.compile(r"^\s*uses:\s+\S+")
+
 
 class CiChecks:
     """Fail the build when documentation, license, schemas, or draft-only declarations are missing."""
@@ -74,6 +90,8 @@ class CiChecks:
         failures.extend(CiChecks.check_schemas())
         failures.extend(CiChecks.check_mcp_tools())
         failures.extend(CiChecks.check_forbidden_artifacts())
+        failures.extend(CiChecks.check_collaboration_docs())
+        failures.extend(CiChecks.check_workflow_security())
         if failures:
             sys.stderr.write("CI checks failed:\n")
             for item in failures:
@@ -154,6 +172,56 @@ class CiChecks:
         clients = ROOT / "workspace" / "clients"
         if clients.exists() and any(clients.iterdir()):
             failures.append("workspace/clients must not contain committed client data")
+        return failures
+
+    @staticmethod
+    def check_collaboration_docs() -> list[str]:
+        failures = []
+        required_phrases = {
+            "CONTRIBUTING.md": [
+                "Fork-based contribution workflow",
+                "No real client data",
+                "AI-assisted contributions",
+            ],
+            "GOVERNANCE.md": [
+                "Decision-making",
+                "Review and merge rules",
+                "Releases and versioning",
+            ],
+            "SECURITY.md": ["private vulnerability reporting", "No real client data"],
+            "SUPPORT.md": ["Do not share real client data"],
+            "CODE_OF_CONDUCT.md": ["Our Pledge"],
+            ".github/CODEOWNERS": ["@acrespillo"],
+        }
+        for relative, phrases in required_phrases.items():
+            text = (ROOT / relative).read_text(encoding="utf-8")
+            for phrase in phrases:
+                if phrase not in text:
+                    failures.append(f"{relative} missing required phrase: {phrase}")
+        return failures
+
+    @staticmethod
+    def check_workflow_security() -> list[str]:
+        failures = []
+        workflow_dir = ROOT / ".github" / "workflows"
+        ci_text = (workflow_dir / "ci.yml").read_text(encoding="utf-8")
+        if "pull_request:" not in ci_text or "branches: [main]" not in ci_text:
+            failures.append("CI workflow must run on pull requests to main")
+        if "\n  test:\n" not in ci_text and "\n    name: test\n" not in ci_text:
+            failures.append("CI workflow must keep the required job/check name test")
+        if "permissions:" not in ci_text or "contents: read" not in ci_text:
+            failures.append("CI workflow must declare least-privilege contents: read")
+
+        for path in sorted(workflow_dir.glob("*.yml")):
+            text = path.read_text(encoding="utf-8")
+            relative = path.relative_to(ROOT).as_posix()
+            if "pull_request_target" in text:
+                failures.append(f"{relative} must not use pull_request_target")
+            if "permissions:" not in text:
+                failures.append(f"{relative} must declare workflow permissions")
+            for line in text.splitlines():
+                if USES_LINE_RE.match(line) and not USES_SHA_RE.match(line):
+                    failures.append(f"{relative} action is not pinned to a full commit SHA: {line.strip()}")
         return failures
 
 

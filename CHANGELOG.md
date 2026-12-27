@@ -12,3 +12,4 @@ All notable technical changes to OpenProcedures Core are recorded here.
 - HTTP 422/402 interoperability client for x402 and MPP without automatic payments.
 - Governance, contributing, security, and conduct documentation.
 - CI checks, unit tests, and an end-to-end core-flow test.
+- Public open source collaboration docs, issue forms, pull request template, CODEOWNERS, Dependabot, CodeQL, dependency review, and least-privilege CI with actions pinned to commit SHAs.

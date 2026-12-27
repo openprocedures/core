@@ -65,6 +65,8 @@ openprocedures/core defines the shared schemas, agent protocol, local anonymizer
 - CONTRIBUTING.md
 - SECURITY.md
 - CODE_OF_CONDUCT.md
+- SUPPORT.md
+- docs/repository-security.md
 
 ## Out of scope in this repository
 

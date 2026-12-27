@@ -70,6 +70,10 @@ python3 -m openprocedures_core.cli run-flow \
   --input examples/synthetic_input.json
 ```
 
+## Contributing, security, and support
+
+This is a public open source project. Contributions use forks and pull requests against `main`. Read [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md), [SUPPORT.md](SUPPORT.md), and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Do not post real client data. Security reports go through private vulnerability reporting. Usage questions go to GitHub Discussions.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) for the full text.
