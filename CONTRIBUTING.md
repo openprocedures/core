@@ -12,6 +12,16 @@ By participating you agree to follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [
 4. Do not add submission, signing, or automatic-payment capability.
 5. Search existing issues and pull requests before opening a new one.
 
+## Language policy
+
+English is the main language of OpenProcedures. Write all core documentation, contribution and governance files, templates, messages, comments, and examples in English.
+
+Do not include Catalan text in this repository.
+
+Country repositories use the main local language of that country. For example, `openprocedures/es` is entirely in Spanish. Those repositories still keep core schema fields, protocol identifiers, and audit keys unchanged so country content remains interoperable with this English core.
+
+Pull requests that add non-English core documentation or Catalan text will be rejected.
+
 ## No real client data
 
 Do **not** share real client data in issues, pull requests, discussions, commits, fixtures, screenshots, logs, or chat with maintainers.

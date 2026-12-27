@@ -16,6 +16,7 @@ def test_ci_checks_pass() -> None:
     assert CiChecks.check_forbidden_artifacts() == []
     assert CiChecks.check_collaboration_docs() == []
     assert CiChecks.check_workflow_security() == []
+    assert CiChecks.check_language_policy() == []
 
 
 def test_agents_md_opens_with_draft_only() -> None:
@@ -29,6 +30,15 @@ def test_license_is_full_apache_2() -> None:
     assert "Apache License" in text
     assert "END OF TERMS AND CONDITIONS" in text
     assert len(text) > 8000
+
+
+def test_language_policy_is_documented_and_core_has_no_catalan_text() -> None:
+    contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert "English is the main language of OpenProcedures" in contributing
+    assert "English is the main language of OpenProcedures" in agents
+    assert "Country repositories use the main local language" in contributing
+    assert CiChecks.check_language_policy() == []
 
 
 def test_required_ci_check_runs_on_pull_requests_to_main() -> None:

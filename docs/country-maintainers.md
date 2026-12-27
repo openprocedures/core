@@ -36,6 +36,14 @@ Country repositories may publish verified normative identifiers, versions, and e
 
 If a country repository configures an external endpoint, agents must use the core HTTP 422/402 client sequence: preflight, explicit approval, challenge handling, no automatic payment, no submission.
 
+## Language
+
+Country repositories use the main local language of that country. Human documentation, templates, and examples in a country repository are written in that local language. For example, the Spain repository is entirely in Spanish.
+
+Interoperability does not depend on translating core. Keep canonical schema field names, protocol identifiers, audit keys, and the `DRAFT_ONLY` execution mode exactly as defined by this English core. Do not rename those machine-readable keys into the local language.
+
+Core itself stays in English and does not include Catalan text.
+
 ## Compatibility
 
 Follow [GOVERNANCE.md](../GOVERNANCE.md) when core schemas change. Pin the core schema version you implement and add regression fixtures that validate against that version.

@@ -86,3 +86,11 @@ This core is not a country procedure catalog, not a conformance certification su
 ## 12. Public collaboration hygiene
 
 This is a public open source repository. Never place real client data, salts, vault files, or secrets in issues, pull requests, discussions, commits, fixtures, or CI logs. Use synthetic data only. Follow [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [GOVERNANCE.md](GOVERNANCE.md). Do not weaken the required `test` check.
+
+## 13. Language policy
+
+English is the main language of OpenProcedures. All documentation, contribution and governance files, templates, messages, comments, and examples in this core repository must be in English.
+
+Do not add Catalan text to core.
+
+Country repositories use the main local language of that country. For example, the Spain repository is entirely in Spanish. Country repositories must still keep the core schema field names, protocol identifiers, audit field names, and `DRAFT_ONLY` execution mode unchanged so they remain interoperable with core.

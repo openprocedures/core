@@ -15,6 +15,8 @@ This document describes how OpenProcedures Core is maintained as a public open s
 
 Country repositories own jurisdiction procedures, identifier patterns, and verified normative metadata. The conformance suite and the global registry are separate repositories and are not governed as part of this core tree.
 
+English is the main language of OpenProcedures and the only language used in this core repository. Country repositories use the main local language of that country while preserving the core machine-readable contract. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Roles
 
 - **Maintainers** have write or admin access. They triage issues, review pull requests, cut releases, and enforce the Code of Conduct and security policy. The current maintainer and CODEOWNER is `@acrespillo`.

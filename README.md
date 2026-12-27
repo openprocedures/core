@@ -74,6 +74,8 @@ python3 -m openprocedures_core.cli run-flow \
 
 This is a public open source project. Contributions use forks and pull requests against `main`. Read [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md), [SUPPORT.md](SUPPORT.md), and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Do not post real client data. Security reports go through private vulnerability reporting. Usage questions go to GitHub Discussions.
 
+English is the main language of OpenProcedures. This core repository is written in English. Country repositories use the main local language of that country and keep the core schema and protocol identifiers unchanged.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) for the full text.

@@ -20,6 +20,8 @@ openprocedures/core defines the shared schemas, agent protocol, local anonymizer
 - HTTP 422 preflight required before interoperability invoke
 - HTTP 402 challenges (x402/MPP) are returned to the caller; payments are never automatic
 - submission tools: none
+- language: English only in core; country repositories use the main local language of that country
+- no Catalan text in core
 
 ## Read first
 

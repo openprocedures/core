@@ -92,6 +92,7 @@ class CiChecks:
         failures.extend(CiChecks.check_forbidden_artifacts())
         failures.extend(CiChecks.check_collaboration_docs())
         failures.extend(CiChecks.check_workflow_security())
+        failures.extend(CiChecks.check_language_policy())
         if failures:
             sys.stderr.write("CI checks failed:\n")
             for item in failures:
@@ -182,6 +183,12 @@ class CiChecks:
                 "Fork-based contribution workflow",
                 "No real client data",
                 "AI-assisted contributions",
+                "Language policy",
+                "English is the main language of OpenProcedures",
+            ],
+            "AGENTS.md": [
+                "Language policy",
+                "English is the main language of OpenProcedures",
             ],
             "GOVERNANCE.md": [
                 "Decision-making",
@@ -222,6 +229,54 @@ class CiChecks:
             for line in text.splitlines():
                 if USES_LINE_RE.match(line) and not USES_SHA_RE.match(line):
                     failures.append(f"{relative} action is not pinned to a full commit SHA: {line.strip()}")
+        return failures
+
+    @staticmethod
+    def check_language_policy() -> list[str]:
+        """Reject Catalan-language content and require the English core language policy."""
+        failures = []
+        skip_parts = {".git", "__pycache__", ".pytest_cache", ".egg-info"}
+        text_suffixes = {".md", ".txt", ".json", ".yml", ".yaml", ".py", ".toml"}
+        # Encoded markers keep this checker in English while still detecting Catalan text.
+        markers = [
+            "a" + "ix\u00f2",
+            "a" + "quest",
+            "a" + "questa",
+            "p" + "er\u00f2",
+            "t" + "amb\u00e9",
+            "n" + "om\u00e9s",
+            "d" + "espr\u00e9s",
+            "p" + "erqu\u00e8",
+            "l" + "lengua",
+            "f" + "itxer",
+            "u" + "suari",
+            "d" + "espatx",
+            "si" + " us " + "plau",
+            "g" + "r\u00e0cies",
+            "b" + "envingut",
+            "b" + "envinguda",
+            "c" + "atal\u00e0",
+            "l" + "\u00b7" + "l",
+        ]
+        marker_res = [re.compile(rf"\b{re.escape(marker)}\b", re.IGNORECASE) for marker in markers]
+
+        for path in ROOT.rglob("*"):
+            if any(part in skip_parts or part.endswith(".egg-info") for part in path.parts):
+                continue
+            relative = path.relative_to(ROOT).as_posix()
+            if path.name.lower().endswith(".ca.md") or path.name.lower() == "readme.ca.md":
+                failures.append(f"Catalan documentation file is not allowed in core: {relative}")
+            if not path.is_file() or path.suffix.lower() not in text_suffixes:
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                failures.append(f"non-text content could not be scanned for language policy: {relative}")
+                continue
+            for marker_re in marker_res:
+                if marker_re.search(text):
+                    failures.append(f"Catalan text is not allowed in core: {relative}")
+                    break
         return failures
 
 
