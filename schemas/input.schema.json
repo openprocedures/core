@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openprocedures.org/schemas/core/input.schema.json",
+  "title": "CoreInput",
+  "description": "Country-neutral envelope for a draft-only core flow after airlock processing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "procedure_id", "client_ref", "payload"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "procedure_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the procedure or core operation. Core does not define country procedure catalogs."
+    },
+    "client_ref": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "payload": {
+      "description": "Anonymized input payload. Raw personal data is not permitted.",
+      "type": ["object", "array", "string"]
+    },
+    "business_context": {
+      "$ref": "https://openprocedures.org/schemas/core/business_context.schema.json"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openprocedures.org/schemas/core/preflight.schema.json",
+  "title": "InteroperabilityPreflight",
+  "description": "HTTP 422 preflight body describing scope, requirements, and a cost simulation. This document is not an approval and does not authorize payment.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["preflight_id", "scope", "requirements", "cost_simulation"],
+  "properties": {
+    "preflight_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "cost_simulation": {
+      "type": "object",
+      "required": ["amount", "asset"],
+      "additionalProperties": true,
+      "properties": {
+        "amount": { "type": "string" },
+        "asset": { "type": "string" },
+        "network": { "type": ["string", "null"] }
+      }
+    },
+    "payment_protocols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["x402", "mpp"]
+      }
+    },
+    "automatic_payment": {
+      "const": false
+    }
+  }
+}

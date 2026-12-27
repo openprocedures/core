@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a defect in OpenProcedures Core using synthetic data only.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include real client data, salts, vault files, or secrets.
+        Use synthetic identifiers such as `SYN-AB12CD34`.
+        Security vulnerabilities must be reported privately, not in this form.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What failed, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Steps that use synthetic data only.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, operating system, and core version or commit.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: This report contains no real client data, salts, or secrets.
+          required: true
+        - label: This is not an unfixed security vulnerability.
+          required: true
+        - label: I read CONTRIBUTING.md and SECURITY.md.
+          required: true

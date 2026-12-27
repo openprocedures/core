@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openprocedures.org/schemas/core/output.schema.json",
+  "title": "CoreOutput",
+  "description": "Country-neutral draft output envelope. Every completed core flow must embed the canonical audit block.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "execution_mode", "procedure_id", "client_ref", "draft", "audit"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "execution_mode": {
+      "const": "DRAFT_ONLY"
+    },
+    "procedure_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "client_ref": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "draft": {
+      "type": "object",
+      "required": ["status", "summary", "payload"],
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "const": "draft"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": true
+      }
+    },
+    "audit": {
+      "$ref": "https://openprocedures.org/schemas/core/audit.schema.json"
+    }
+  }
+}

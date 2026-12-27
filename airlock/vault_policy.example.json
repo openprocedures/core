@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "storage": "local_client_workspace_only",
+  "path_template": "workspace/clients/<client_ref>/vault.json",
+  "commit_to_git": false,
+  "include_in_audit_log": false,
+  "include_in_model_context": false,
+  "retention": "operator_controlled",
+  "notes": "De-anonymization keys stay on the local machine inside the isolated client directory. The vault is never sent to an external model or interoperability endpoint."
+}
