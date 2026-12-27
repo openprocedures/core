@@ -1,0 +1,43 @@
+{
+  "name": "openprocedures-core",
+  "description": "Thin local MCP server for OpenProcedures core. Draft-only. No submission, signing, or automatic payment tools.",
+  "protocol": "mcp",
+  "execution_mode": "DRAFT_ONLY",
+  "airlock_required": true,
+  "transport": {
+    "type": "stdio",
+    "command": "openprocedures-core-mcp"
+  },
+  "tools": [
+    {
+      "name": "schema_validate",
+      "description": "Validate a document against a canonical core schema."
+    },
+    {
+      "name": "airlock_anonymize",
+      "description": "Anonymize JSON, CSV, or plain text locally."
+    },
+    {
+      "name": "workspace_resolve",
+      "description": "Resolve a path inside the isolated client workspace or reject escape."
+    },
+    {
+      "name": "draft_generate",
+      "description": "Generate a local draft envelope for human review."
+    },
+    {
+      "name": "audit_build",
+      "description": "Build the canonical audit block."
+    },
+    {
+      "name": "interoperability_preflight",
+      "description": "Run an HTTP 422 preflight against a configured endpoint. Does not pay or submit."
+    }
+  ],
+  "out_of_scope_tools": [
+    "submit_filing",
+    "sign_document",
+    "automatic_payment",
+    "settle_payment"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "repository": {
+    "id": "openprocedures/core",
+    "license": "Apache-2.0",
+    "execution_mode": "DRAFT_ONLY",
+    "airlock_required": true,
+    "pii_retention": "ZERO",
+    "audience": [
+      "agent_developers",
+      "erp_integrators",
+      "country_maintainers"
+    ]
+  },
+  "normative_status": {
+    "normative_version": null,
+    "last_verified_normative_id": null,
+    "last_verified_date": null,
+    "effective_from": null,
+    "effective_to": null,
+    "liability_backed": false,
+    "notes": "Core contains no country legal rules and no verified normative identifiers. Country repositories supply those fields."
+  },
+  "capabilities": {
+    "local_oss": [
+      {
+        "id": "core.schema.validate",
+        "deterministic": true,
+        "network": false
+      },
+      {
+        "id": "core.airlock.anonymize",
+        "deterministic": true,
+        "network": false
+      },
+      {
+        "id": "core.workspace.isolate",
+        "deterministic": true,
+        "network": false
+      },
+      {
+        "id": "core.draft.generate",
+        "deterministic": true,
+        "network": false
+      },
+      {
+        "id": "core.audit.build",
+        "deterministic": true,
+        "network": false
+      }
+    ],
+    "interoperability_x402_mpp": {
+      "client_included": true,
+      "preflight_required": true,
+      "preflight_status": 422,
+      "payment_required_status": 402,
+      "automatic_payments": false,
+      "submission_capability": false,
+      "protocols": ["x402", "mpp"]
+    },
+    "submission_tools": []
+  },
+  "audit_requirements": {
+    "require_input_hash": true,
+    "require_output_hash": true,
+    "require_human_checklist": true
+  }
+}

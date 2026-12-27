@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openprocedures.org/schemas/core/manifest.schema.json",
+  "title": "CoreManifest",
+  "description": "Declarative metadata for the OpenProcedures core repository.",
+  "type": "object",
+  "required": ["schema_version", "repository", "capabilities", "audit_requirements"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "repository": {
+      "type": "object",
+      "required": ["id", "license", "execution_mode", "airlock_required", "pii_retention"],
+      "properties": {
+        "id": { "const": "openprocedures/core" },
+        "license": { "const": "Apache-2.0" },
+        "execution_mode": { "const": "DRAFT_ONLY" },
+        "airlock_required": { "const": true },
+        "pii_retention": { "const": "ZERO" }
+      }
+    },
+    "capabilities": { "type": "object" },
+    "audit_requirements": {
+      "type": "object",
+      "required": ["require_input_hash", "require_output_hash", "require_human_checklist"],
+      "properties": {
+        "require_input_hash": { "const": true },
+        "require_output_hash": { "const": true },
+        "require_human_checklist": { "const": true }
+      }
+    }
+  }
+}

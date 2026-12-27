@@ -1,0 +1,74 @@
+# OpenProcedures Core
+
+> Universal, country-neutral protocol core. Draft-only. Local airlock first. No filing submission.
+
+## Purpose
+
+openprocedures/core defines the shared schemas, agent protocol, local anonymizer, client isolation contract, audit block, thin MCP server, and HTTP 422/402 interoperability client used by country repositories.
+
+## Hard constraints
+
+- execution_mode: DRAFT_ONLY
+- airlock_required: true
+- pii_retention: ZERO
+- identifier hashing: sha256(<tax_id> + local_salt)
+- salt: local, never committed, never logged
+- workspace: workspace/clients/<client_ref>/
+- audit fields: input_hash, rules_version, output_hash, verification_timestamp, human_review_checklist (3-5)
+- liability_backed: false
+- no country legal rules and no invented normative verification identifiers
+- HTTP 422 preflight required before interoperability invoke
+- HTTP 402 challenges (x402/MPP) are returned to the caller; payments are never automatic
+- submission tools: none
+
+## Read first
+
+- AGENTS.md — agent operational contract
+- SKILL.md — execution protocol
+- README.md — human overview
+- manifest.json — capability declaration
+- .well-known/mcp.json — MCP discovery
+
+## Schemas
+
+- schemas/business_context.schema.json
+- schemas/audit.schema.json
+- schemas/input.schema.json
+- schemas/output.schema.json
+- schemas/preflight.schema.json
+- schemas/manifest.schema.json
+- docs/schemas/business_context.md
+- docs/schemas/audit.md
+
+## Implementation
+
+- src/openprocedures_core/airlock.py — Airlock
+- src/openprocedures_core/hashing.py — IdentifierHasher
+- src/openprocedures_core/salt.py — SaltStore
+- src/openprocedures_core/workspace.py — ClientWorkspace
+- src/openprocedures_core/audit.py — AuditTrail
+- src/openprocedures_core/draft.py — DraftGenerator
+- src/openprocedures_core/flow.py — CoreFlow
+- src/openprocedures_core/schemas.py — SchemaValidator
+- src/openprocedures_core/interoperability.py — InteroperabilityClient
+- src/openprocedures_core/mcp_server.py — McpServer
+- src/openprocedures_core/cli.py — Cli
+
+## Documentation
+
+- docs/mcp-server.md
+- docs/interoperability-422-402.md
+- docs/airlock.md
+- docs/user-guide.md
+- docs/country-maintainers.md
+- GOVERNANCE.md
+- CONTRIBUTING.md
+- SECURITY.md
+- CODE_OF_CONDUCT.md
+
+## Out of scope in this repository
+
+- Country procedure catalogs and legal rule engines
+- Conformance certification suite
+- Global registry
+- Filing submission, digital signature, automatic payment

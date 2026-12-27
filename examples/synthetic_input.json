@@ -1,0 +1,8 @@
+{
+  "client_name": "Example Workshop SL",
+  "contact_email": "ops@example.test",
+  "tax_id": "SYN-AB12CD34",
+  "iban": "ZZ0012345678901234567890",
+  "phone": "+15550100",
+  "notes": "Synthetic fixture for the local core flow. Not a real client."
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openprocedures.org/schemas/core/audit.schema.json",
+  "title": "AuditBlock",
+  "description": "Canonical traceability block required on every OpenProcedures draft output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "input_hash",
+    "rules_version",
+    "output_hash",
+    "verification_timestamp",
+    "human_review_checklist",
+    "execution_mode"
+  ],
+  "properties": {
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of the canonical anonymized input."
+    },
+    "rules_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Version of the protocol or country rules applied. Core uses a protocol version and does not invent legal rule versions."
+    },
+    "output_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of the canonical draft output excluding this audit block."
+    },
+    "verification_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp of local verification."
+    },
+    "human_review_checklist": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Three to five concrete checks a human professional must complete before relying on the draft."
+    },
+    "execution_mode": {
+      "const": "DRAFT_ONLY"
+    },
+    "client_ref": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "procedure_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "liability_backed": {
+      "type": "boolean",
+      "description": "False for local open-source drafts. Core never sets this to true."
+    },
+    "normative_version": {
+      "type": ["string", "null"],
+      "description": "Optional country-supplied normative version. Core leaves this null unless a country repository provides it."
+    },
+    "effective_from": {
+      "type": ["string", "null"]
+    },
+    "effective_to": {
+      "type": ["string", "null"]
+    },
+    "last_verified_normative_id": {
+      "type": ["string", "null"],
+      "description": "Optional country-supplied verification identifier. Core does not invent gazette or statute identifiers."
+    }
+  }
+}
